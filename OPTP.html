@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optp Menu</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background:#111827;
+
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 { color: yellow; margin-bottom: 5px; }
+        .tagline { color:white; margin-bottom: 30px; }
+    
+        .main-container {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+            gap: 30px;
+        }
+
+        .menu-grid {
+            flex: 2;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background:black;
+            
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid #ff4757;
+            color: #ced6e0;
+        }
+        .product-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #eee;
+        }
+        .product-card h3 { margin: 10px 0 5px 0; color: white; font-size: 18px; }
+        .price { font-size: 16px; font-weight: bold; color: #2ed573; margin-bottom: 12px; }
+        
+        .add-btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .add-btn:hover { background-color: #e84118; }
+
+        .cart-sidebar {
+            flex: 1;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        .cart-sidebar h2 { margin-top: 0; color: #2f3542; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .cart-items { max-height: 240px; overflow-y: auto; margin-bottom: 15px; }
+        
+        .cart-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            margin: 12px 0; 
+            font-size: 14px; 
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f1f2f6;
+        }
+        .item-details { display: flex; flex-direction: column; }
+        .item-name { font-weight: bold; color: black; }
+        .item-price { color: #2ed573; font-size: 12px; }
+        
+        .qty-controls { display: flex; align-items: center; gap: 8px; }
+        .qty-btn {
+            background-color: #ced6e0;
+            color: #2f3542;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-btn:hover { background-color: #a4b0be; }
+        .qty-val { font-weight: bold; min-width: 15px; text-align: center; }
+
+        .address-section { margin-top: 15px; }
+        .address-section label { font-weight: bold; font-size: 14px; display: block; margin-bottom: 5px; color: #333; }
+        .address-section input, .address-section textarea {
+            width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 10px; font-family: inherit;
+        }
+
+        .checkout-btn {
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .checkout-btn:hover { background-color: #26af5f; }
+    </style>
+</head>
+<body>
+
+    <h1>Optp Menu</h1>
+    <p class="tagline"> <b>We Only Fry First Class</p></b>
+
+    <div class="main-container">
+        <div class="menu-grid">
+            <div class="product-card">
+                <img src="https://g-cdn.blinkco.io/ordering-system/24/dish_image/1772274547007.png" alt="Al Arabi Burger Single" class="product-img">
+                <h3>Al Arabi Burger Single</h3>
+                <div class="price">RS 750</div>
+                <button class="add-btn" onclick="addToCart('Al Arabi Burger Single', 750)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://g-cdn.blinkco.io/ordering-system/24/dish_image/1768976144485.png" alt="Crispy Chicken Burger" class="product-img">
+                <h3>Crispy Chicken Burger</h3>
+                <div class="price">RS 699</div>
+                <button class="add-btn" onclick="addToCart('Crispy Chicken Burger', 1499)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://g-cdn.blinkco.io/ordering-system/24/dish_image/1772274926368.png" alt="Al Arabi Burger Double" class="product-img">
+
+                <h3>Al Arabi Burger Double</h3>
+                <div class="price">RS 899</div>
+                <button class="add-btn" onclick="addToCart('Al Arabi Burger Double', 899)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://g-cdn.blinkco.io/ordering-system/24/dish_image/1777097223740.png" alt="Loaded Bomber Fries (Junior)"class="product-img">
+                <h3>Loaded Bomber Fries (Junior)</h3>
+                <div class="price">RS 350</div>
+                <button class="add-btn" onclick="addToCart('Loaded Bomber Fries (Junior)', 350)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://g-cdn.blinkco.io/ordering-system/24/dish_image/1696502489.png" alt="Loaded Bomber Fries (Large)" class="product-img">
+                <h3>Loaded Bomber Fries (Large)</h3>
+                <div class="price">RS 499</div>
+                <button class="add-btn" onclick="addToCart('Loaded Bomber Fries (Large)', 499)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://g-cdn.blinkco.io/ordering-system/24/dish_image/1696502510.png" alt="Loaded Nashville Fries (Large)" class="product-img">
+                <h3>Loaded Nashville Fries (Large)</h3>
+                <div class="price">RS 850</div>
+                <button class="add-btn" onclick="addToCart('Loaded Nashville Fries (Large)', 150)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://g-cdn.blinkco.io/ordering-system/24/dish_image/1696498257.png" alt="Plain Fries" class="product-img">
+                <h3>Plain Fries</h3>
+                <div class="price">RS 150</div>
+                <button class="add-btn" onclick="addToCart('Plain Fries', 150)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://g-cdn.blinkco.io/ordering-system/24/dish_image/1696501808.png" alt="Masala Fries" class="product-img">
+                <h3>Masala Fries</h3>
+                <div class="price">RS 450</div>
+                <button class="add-btn" onclick="addToCart('Masala Fries', 450)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://g-cdn.blinkco.io/ordering-system/24/dish_image/1696501710.png" alt="Cheddar Cheese Fries" class="product-img">
+
+                <h3>Cheddar Cheese Fries</h3>
+                <div class="price">RS 150</div>
+                <button class="add-btn" onclick="addToCart('Cheddar Cheese Fries', 590)">Add to Cart</button>
+            </div>
+            
+            
+            <div class="product-card">
+                <img src="https://g-cdn.blinkco.io/ordering-system/24/dish_image/1776682407854.png" alt="Iced Caramel Latte (Short)" class="product-img">
+                <h3>Iced Caramel Latte (Short)/h3>
+                
+                <div class="price">RS 290</div>
+                <button class="add-btn" onclick="addToCart('Iced Caramel Latte (Short)', 290)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://g-cdn.blinkco.io/ordering-system/24/dish_image/1776683151012.png" alt="Coconut Caramel Latte (Short)" class="product-img">
+                <h3>Coconut Caramel Latte (Short)</h3>
+                
+                <div class="price">RS 350</div>
+                <button class="add-btn" onclick="addToCart('Coconut Caramel Latte (Short)', 350)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://g-cdn.blinkco.io/ordering-system/24/dish_image/1773485738049.png" alt="Iced Caramel Latte (Tall)" class="product-img">
+                <h3>Iced Caramel Latte (Tall)</h3>
+              
+                <div class="price">RS 499</div>
+                <button class="add-btn" onclick="addToCart('Iced Caramel Latte (Tall)', 499)">Add to Cart</button>
+            </div>
+            
+
+
+        </div>
+
+        <div class="cart-sidebar">
+            <h2>Your Cart</h2>
+            <div class="cart-items" id="cartItemsContainer">
+                <p style="color: #aaa; text-align: center;">Cart is empty</p>
+            </div>
+            
+            <div style="font-weight: bold; display: flex; justify-content: space-between; margin-bottom: 15px;">
+                <span>Subtotal:</span>
+                <span id="subtotalDisplay">RS 0</span>
+            </div>
+
+            <div class="address-section">
+                <h3>Delivery Details</h3>
+                <label>Customer Name:</label>
+                <input type="text" id="custName" placeholder="Enter name">
+
+                <label>Phone Number:</label>
+                <input type="text" id="custPhone" placeholder="03xx-xxxxxxx">
+
+                <label>Delivery Address:</label>
+                <textarea id="custAddress" rows="3" placeholder="Complete address..."></textarea>
+            </div>
+
+            <button class="checkout-btn" onclick="generateFinalBill()">Order Now</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = {};
+
+        function addToCart(name, price) {
+            if (cart[name]) {
+                cart[name].quantity += 1;
+            } else {
+                cart[name] = { price: price, quantity: 1 };
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(name) {
+            if (cart[name]) {
+                cart[name].quantity -= 1;
+                if (cart[name].quantity <= 0) {
+                    delete cart[name];
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            let container = document.getElementById("cartItemsContainer");
+            let subtotalDisplay = document.getElementById("subtotalDisplay");
+            
+            let keys = Object.keys(cart);
+            
+            if(keys.length === 0) {
+                container.innerHTML = `<p style="color: #aaa; text-align: center;">Cart is empty</p>`;
+                subtotalDisplay.innerText = "RS 0";
+                return;
+            }
+
+            let html = "";
+            let total = 0;
+            
+            keys.forEach((name) => {
+                let item = cart[name];
+                let itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                html += `
+                    <div class="cart-item">
+                        <div class="item-details">
+                            <span class="item-name">${name}</span>
+                            <span class="item-price">RS ${itemTotal}</span>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="removeFromCart('${name}')">-</button>
+                            <span class="qty-val">${item.quantity}</span>
+                            <button class="qty-btn" onclick="addToCart('${name}', ${item.price})">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            subtotalDisplay.innerText = "RS " + total;
+        }
+
+        function generateFinalBill() {
+            let keys = Object.keys(cart);
+            if (keys.length === 0) {
+                alert("Please add items to your cart");
+                return;
+            }
+            
+            let name = document.getElementById("custName").value.trim();
+            let phone = document.getElementById("custPhone").value.trim();
+            let address = document.getElementById("custAddress").value.trim();
+
+            if (!name || !phone || !address) {
+                alert("Please fill in all delivery details");
+                return;
+            }
+
+            let subtotal = 0;
+            let itemsHTML = "";
+            let counter = 1;
+            
+            keys.forEach((name) => {
+                let item = cart[name];
+                let itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                itemsHTML += `
+                    <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                        <span>${counter}. ${name} (x${item.quantity})</span>
+                        <span>RS ${itemTotal}</span>
+                    </div>
+                `;
+                counter++;
+            });
+
+            let deliveryCharges = 120;
+            let grandTotal = subtotal + deliveryCharges;
+
+            let billWindow = window.open("", "_blank");
+
+            billWindow.document.write(`
+                <html>
+                <head>
+                    <title>Final Order Bill</title>
+                    <style>
+                        body { font-family: 'Segoe UI', Arial, sans-serif; padding: 40px 20px; background: #f1f2f6; margin: 0; }
+                        .bill-card { max-width: 500px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #ff4757; }
+                        h2 { text-align: center; color: #ff4757; margin-bottom: 5px; text-transform: uppercase; }
+                        p.tagline { text-align: center; font-size: 13px; color: #777; margin-top: 0; margin-bottom: 25px; }
+                        .section-title { font-weight: bold; background: #f8f9fa; padding: 5px 10px; margin-top: 20px; border-left: 3px solid #ff4757; }
+                        .info-block { margin: 10px 0; font-size: 15px; color: #333; line-height: 1.5; }
+                        .divider { border-top: 2px dashed #ced6e0; margin: 15px 0; }
+                        .grand-total { font-size: 18px; font-weight: bold; color: #1e2229; display: flex; justify-content: space-between; }
+                        .print-btn { display: block; width: 100%; text-align: center; background: #2ed573; color: white; padding: 12px; border: none; border-radius: 5px; margin-top: 30px; font-weight: bold; font-size: 16px; cursor: pointer; }
+                        @media print { .print-btn { display: none; } body { background: white; padding: 0; } .bill-card { box-shadow: none; border: none; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="bill-card">
+                        <h2>Food Delivery Order</h2>
+                        <p class="tagline">Official Invoice & Kitchen Checklist</p>
+
+                        <div class="section-title">Delivery Details</div>
+                        <div class="info-block">
+                            <strong>Name:</strong> ${name} <br>
+                            <strong>Phone:</strong> ${phone} <br>
+                            <strong>Address:</strong> ${address}
+                        </div>
+
+                        <div class="section-title">Items Ordered</div>
+                        <div class="info-block">
+                            ${itemsHTML}
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="info-block" style="display: flex; justify-content: space-between;">
+                            <span>Subtotal:</span>
+                            <span>RS ${subtotal}</span>
+                        </div>
+                        <div class="info-block" style="display: flex; justify-content: space-between;">
+                            <span>Delivery Charges:</span>
+                            <span>RS ${deliveryCharges}</span>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="grand-total">
+                            <span>Grand Total:</span>
+                            <span>RS ${grandTotal}</span>
+                        </div>
+
+                        <button class="print-btn" onclick="window.print()">Print Receipt / Save PDF</button>
+                    </div>
+                </body>
+                </html>
+            `);
+
+            billWindow.document.close();
+            
+            cart = {};
+            updateCartUI();
+            document.getElementById("custName").value = "";
+            document.getElementById("custPhone").value = "";
+            document.getElementById("custAddress").value = "";
+        }
+    </script>
+</body>
+</html>

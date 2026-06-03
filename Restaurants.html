@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast Food Restaurants</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+
+    body{
+      margin:0;
+      padding:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:#111827;
+      color:white;
+    }
+
+    .navbar{
+      background:#000;
+      padding:15px;
+    }
+
+    .navbar-brand{
+      color:#ffcc00 !important;
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    .heading{
+      text-align:center;
+      padding:40px 0;
+      font-size:45px;
+      font-weight:bold;
+      color:#ffcc00;
+    }
+
+    .restaurant-box{
+      background:#1f2937;
+      border-radius:15px;
+      overflow:hidden;
+      transition:0.3s;
+      height:100%;
+      box-shadow:0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .restaurant-box:hover{
+      transform:translateY(-8px);
+      background:#374151;
+    }
+
+    .restaurant-box img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .restaurant-content{
+      padding:20px;
+      text-align:center;
+    }
+
+    .restaurant-content h3{
+      color:#ffcc00;
+      margin-bottom:10px;
+    }
+
+    .restaurant-content p{
+      color:#d1d5db;
+    }
+
+    .btn-order{
+      background:red;
+      color:white;
+      padding:10px 20px;
+      border-radius:8px;
+      text-decoration:none;
+      display:inline-block;
+      margin-top:10px;
+      transition:0.3s;
+    }
+
+    .btn-order:hover{
+      background:#cc0000;
+      color:white;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">Food Delivery</a>
+  </div>
+</nav>
+
+<!-- Heading -->
+
+<h1 class="heading">Fast Food Restaurants</h1>
+
+<!-- Restaurants -->
+
+<div class="container">
+  <div class="row g-4">
+
+    <!-- Cheezious -->
+    <div class="col-md-4">
+      <div class="restaurant-box">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591" alt="">
+        <div class="restaurant-content">
+          <h3>Cheezious</h3>
+          <p>Famous for crown crust pizza and delicious fast food deals.</p>
+          <a href="Cheezious.html"class="btn-order">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pizza Hut -->
+    <div class="col-md-4">
+      <div class="restaurant-box">
+        <img src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143" alt="">
+        <div class="restaurant-content">
+          <h3>Pizza Hut</h3>
+          <p>Hot cheesy pizzas with stuffed crust and tasty toppings.</p>
+          <a href="Pizza Hut.html" class="btn-order">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Broadway Pizza -->
+    <div class="col-md-4">
+      <div class="restaurant-box">
+        <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65" alt="">
+        <div class="restaurant-content">
+          <h3>Broadway Pizza</h3>
+          <p>Extra large pizzas with rich cheese and flavors.</p>
+          <a href="Broadway Pizza.html" class="btn-order">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- KFC -->
+    <div class="col-md-4">
+      <div class="restaurant-box">
+        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec" alt="">
+        <div class="restaurant-content">
+          <h3>KFC</h3>
+          <p>World famous crispy fried chicken and zinger burgers.</p>
+          <a href="KFC.html" class="btn-order">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- McDonald's -->
+    <div class="col-md-4">
+      <div class="restaurant-box">
+        <img src="https://images.unsplash.com/photo-1550317138-10000687a72b" alt="">
+        <div class="restaurant-content">
+          <h3>McDonald's</h3>
+          <p>Juicy burgers, fries and cold drinks for everyone.</p>
+          <a href="McDonald's.html" class="btn-order">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hardee's -->
+    <div class="col-md-4">
+      <div class="restaurant-box">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" alt="">
+        <div class="restaurant-content">
+          <h3>Hardee's</h3>
+          <p>Premium burgers with crispy fries and amazing taste.</p>
+          <a href="Hardee's.html" class="btn-order">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTP -->
+    <div class="col-md-4">
+      <div class="restaurant-box">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349" alt="">
+        <div class="restaurant-content">
+          <h3>OPTP</h3>
+          <p>Loaded fries and burgers with spicy sauces.</p>
+          <a href="OPTP.html" class="btn-order">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subway -->
+    <div class="col-md-4">
+      <div class="restaurant-box">
+        <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f" alt="">
+        <div class="restaurant-content">
+          <h3>Subway</h3>
+          <p>Fresh sandwiches and healthy fast food meals.</p>
+          <a href="Subway.html" class="btn-order">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fri Chicks -->
+    <div class="col-md-4">
+      <div class="restaurant-box">
+        <img src="https://images.unsplash.com/photo-1562967914-608f82629710" alt="">
+        <div class="restaurant-content">
+          <h3>Fri Chicks</h3>
+          <p>Crispy fried chicken with tasty burgers and meals.</p>
+          <a href="Fri Chicks.html" class="btn-order">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

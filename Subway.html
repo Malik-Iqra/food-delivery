@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chezious Menu</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background:#111827;
+
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 { color: white; margin-bottom: 5px; }
+        .tagline { color:yellow; margin-bottom: 30px; }
+    
+        .main-container {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+            gap: 30px;
+        }
+
+        .menu-grid {
+            flex: 2;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background:black;
+            
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid #ff4757;
+            color: #ced6e0;
+        }
+        .product-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #eee;
+        }
+        .product-card h3 { margin: 10px 0 5px 0; color: white; font-size: 18px; }
+        .price { font-size: 16px; font-weight: bold; color: #2ed573; margin-bottom: 12px; }
+        
+        .add-btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .add-btn:hover { background-color: #e84118; }
+
+        .cart-sidebar {
+            flex: 1;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        .cart-sidebar h2 { margin-top: 0; color: #2f3542; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .cart-items { max-height: 240px; overflow-y: auto; margin-bottom: 15px; }
+        
+        .cart-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            margin: 12px 0; 
+            font-size: 14px; 
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f1f2f6;
+        }
+        .item-details { display: flex; flex-direction: column; }
+        .item-name { font-weight: bold; color: black; }
+        .item-price { color: #2ed573; font-size: 12px; }
+        
+        .qty-controls { display: flex; align-items: center; gap: 8px; }
+        .qty-btn {
+            background-color: #ced6e0;
+            color: #2f3542;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-btn:hover { background-color: #a4b0be; }
+        .qty-val { font-weight: bold; min-width: 15px; text-align: center; }
+
+        .address-section { margin-top: 15px; }
+        .address-section label { font-weight: bold; font-size: 14px; display: block; margin-bottom: 5px; color: #333; }
+        .address-section input, .address-section textarea {
+            width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 10px; font-family: inherit;
+        }
+
+        .checkout-btn {
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .checkout-btn:hover { background-color: #26af5f; }
+    </style>
+</head>
+<body>
+
+    <h1>SubWay Menu</h1>
+    <p class="tagline"> <b>Eat Fresh</p></b>
+
+    <div class="main-container">
+        <div class="menu-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" alt="Zinger Burger" class="product-img">
+                <h3>Zinger Burger</h3>
+                <div class="price">RS 750</div>
+                <button class="add-btn" onclick="addToCart('Zinger Burger', 750)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://media.subway.com/dam/urn%3aaaid%3aaem%3a65c5b698-9c83-42ee-a52a-4bfa4d9c8751/renditions/original/as/PersonalPizza.png?wd=330&grv=Center&hofs=0&vofs=0&cwd=7750&cht=7750&op=png&bwd=275&bht=275" alt=" PersonalPizza" class="product-img">
+                <h3>Personal  Pizza</h3>
+                <div class="price">RS 1499</div>
+                <button class="add-btn" onclick="addToCart('Personal Pizza', 1499)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://media.subway.com/dam/urn%3aaaid%3aaem%3ae7006c17-e914-4ddc-8be4-23e4d6695fb5/renditions/original/as/Wraps.png?wd=330&grv=Center&hofs=0&vofs=0&cwd=7750&cht=7750&op=png&bwd=275&bht=275" alt="Wraps" class="product-img">
+
+                <h3>Wraps</h3>
+                <div class="price">RS 899</div>
+                <button class="add-btn" onclick="addToCart('Wraps', 899)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm8dEhiw1MGmVv5KQotIobY4HkGBPtXBsAiA&s" alt="Fries" class="product-img">
+                <h3>French Fries</h3>
+                <div class="price">RS 350</div>
+                <button class="add-btn" onclick="addToCart('French Fries', 350)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783" alt="Shawarma" class="product-img">
+                <h3>Shawarma</h3>
+                <div class="price">RS 499</div>
+                <button class="add-btn" onclick="addToCart('Shawarma', 499)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349" alt="Beef Burger" class="product-img">
+                <h3>Beef Burger</h3>
+                <div class="price">RS 850</div>
+                <button class="add-btn" onclick="addToCart('Beef Burger', 150)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97" alt="Coca Cola" class="product-img">
+                <h3>Coca Cola</h3>
+                <div class="price">RS 150</div>
+                <button class="add-btn" onclick="addToCart('Coca Cola', 150)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiYsiG1kdfLrf9bA9atADQy5Qi7EDdOrgoqg&s" alt="Pepsi" class="product-img">
+                <h3>Pepsi</h3>
+                <div class="price">RS 150</div>
+                <button class="add-btn" onclick="addToCart('Pepsi', 150)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="data:image/jpeg;base64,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" alt="Sprite" class="product-img">
+                <h3>Sprite</h3>
+                <div class="price">RS 150</div>
+                <button class="add-btn" onclick="addToCart('Sprite', 150)">Add to Cart</button>
+            </div>
+            
+            
+           </div>
+
+        <div class="cart-sidebar">
+            <h2>Your Cart</h2>
+            <div class="cart-items" id="cartItemsContainer">
+                <p style="color: #aaa; text-align: center;">Cart is empty</p>
+            </div>
+            
+            <div style="font-weight: bold; display: flex; justify-content: space-between; margin-bottom: 15px;">
+                <span>Subtotal:</span>
+                <span id="subtotalDisplay">RS 0</span>
+            </div>
+
+            <div class="address-section">
+                <h3>Delivery Details</h3>
+                <label>Customer Name:</label>
+                <input type="text" id="custName" placeholder="Enter name">
+
+                <label>Phone Number:</label>
+                <input type="text" id="custPhone" placeholder="03xx-xxxxxxx">
+
+                <label>Delivery Address:</label>
+                <textarea id="custAddress" rows="3" placeholder="Complete address..."></textarea>
+            </div>
+
+            <button class="checkout-btn" onclick="generateFinalBill()">Order Now</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = {};
+
+        function addToCart(name, price) {
+            if (cart[name]) {
+                cart[name].quantity += 1;
+            } else {
+                cart[name] = { price: price, quantity: 1 };
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(name) {
+            if (cart[name]) {
+                cart[name].quantity -= 1;
+                if (cart[name].quantity <= 0) {
+                    delete cart[name];
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            let container = document.getElementById("cartItemsContainer");
+            let subtotalDisplay = document.getElementById("subtotalDisplay");
+            
+            let keys = Object.keys(cart);
+            
+            if(keys.length === 0) {
+                container.innerHTML = `<p style="color: #aaa; text-align: center;">Cart is empty</p>`;
+                subtotalDisplay.innerText = "RS 0";
+                return;
+            }
+
+            let html = "";
+            let total = 0;
+            
+            keys.forEach((name) => {
+                let item = cart[name];
+                let itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                html += `
+                    <div class="cart-item">
+                        <div class="item-details">
+                            <span class="item-name">${name}</span>
+                            <span class="item-price">RS ${itemTotal}</span>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="removeFromCart('${name}')">-</button>
+                            <span class="qty-val">${item.quantity}</span>
+                            <button class="qty-btn" onclick="addToCart('${name}', ${item.price})">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            subtotalDisplay.innerText = "RS " + total;
+        }
+
+        function generateFinalBill() {
+            let keys = Object.keys(cart);
+            if (keys.length === 0) {
+                alert("Please add items to your cart");
+                return;
+            }
+            
+            let name = document.getElementById("custName").value.trim();
+            let phone = document.getElementById("custPhone").value.trim();
+            let address = document.getElementById("custAddress").value.trim();
+
+            if (!name || !phone || !address) {
+                alert("Please fill in all delivery details");
+                return;
+            }
+
+            let subtotal = 0;
+            let itemsHTML = "";
+            let counter = 1;
+            
+            keys.forEach((name) => {
+                let item = cart[name];
+                let itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                itemsHTML += `
+                    <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                        <span>${counter}. ${name} (x${item.quantity})</span>
+                        <span>RS ${itemTotal}</span>
+                    </div>
+                `;
+                counter++;
+            });
+
+            let deliveryCharges = 120;
+            let grandTotal = subtotal + deliveryCharges;
+
+            let billWindow = window.open("", "_blank");
+
+            billWindow.document.write(`
+                <html>
+                <head>
+                    <title>Final Order Bill</title>
+                    <style>
+                        body { font-family: 'Segoe UI', Arial, sans-serif; padding: 40px 20px; background: #f1f2f6; margin: 0; }
+                        .bill-card { max-width: 500px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #ff4757; }
+                        h2 { text-align: center; color: #ff4757; margin-bottom: 5px; text-transform: uppercase; }
+                        p.tagline { text-align: center; font-size: 13px; color: #777; margin-top: 0; margin-bottom: 25px; }
+                        .section-title { font-weight: bold; background: #f8f9fa; padding: 5px 10px; margin-top: 20px; border-left: 3px solid #ff4757; }
+                        .info-block { margin: 10px 0; font-size: 15px; color: #333; line-height: 1.5; }
+                        .divider { border-top: 2px dashed #ced6e0; margin: 15px 0; }
+                        .grand-total { font-size: 18px; font-weight: bold; color: #1e2229; display: flex; justify-content: space-between; }
+                        .print-btn { display: block; width: 100%; text-align: center; background: #2ed573; color: white; padding: 12px; border: none; border-radius: 5px; margin-top: 30px; font-weight: bold; font-size: 16px; cursor: pointer; }
+                        @media print { .print-btn { display: none; } body { background: white; padding: 0; } .bill-card { box-shadow: none; border: none; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="bill-card">
+                        <h2>Food Delivery Order</h2>
+                        <p class="tagline">Official Invoice & Kitchen Checklist</p>
+
+                        <div class="section-title">Delivery Details</div>
+                        <div class="info-block">
+                            <strong>Name:</strong> ${name} <br>
+                            <strong>Phone:</strong> ${phone} <br>
+                            <strong>Address:</strong> ${address}
+                        </div>
+
+                        <div class="section-title">Items Ordered</div>
+                        <div class="info-block">
+                            ${itemsHTML}
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="info-block" style="display: flex; justify-content: space-between;">
+                            <span>Subtotal:</span>
+                            <span>RS ${subtotal}</span>
+                        </div>
+                        <div class="info-block" style="display: flex; justify-content: space-between;">
+                            <span>Delivery Charges:</span>
+                            <span>RS ${deliveryCharges}</span>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="grand-total">
+                            <span>Grand Total:</span>
+                            <span>RS ${grandTotal}</span>
+                        </div>
+
+                        <button class="print-btn" onclick="window.print()">Print Receipt / Save PDF</button>
+                    </div>
+                </body>
+                </html>
+            `);
+
+            billWindow.document.close();
+            
+            cart = {};
+            updateCartUI();
+            document.getElementById("custName").value = "";
+            document.getElementById("custPhone").value = "";
+            document.getElementById("custAddress").value = "";
+        }
+    </script>
+</body>
+</html>

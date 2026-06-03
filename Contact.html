@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Us</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: black;
+      ;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #222;
+      padding: 10px;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 15px;
+      display: inline-block;
+    }
+
+    .navbar a:hover {
+      background: #444;
+    }
+
+    /* Container */
+    .container {
+      width: 420px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px gray;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    /* Contact info */
+    .info a, .info p {
+      display: block;
+      margin: 8px 0;
+      text-align: center;
+    }
+
+    .btn {
+      display: block;
+      padding: 10px;
+      margin: 8px 0;
+      text-decoration: none;
+      color: white;
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    .fb { background: #3b5998; }
+    .tw { background: #000; }
+    .ig { background: #e1306c; }
+    .wp { background: #25D366; }
+
+    /* Feedback form */
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .feedback-box {
+      width: 420px;
+      margin: 20px auto;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .item {
+      border-bottom: 1px solid #ddd;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <a href="Index.html">Home</a>
+
+</div>
+
+<!-- CONTACT INFO -->
+<div class="container">
+  <h2>Contact Us 📞</h2>
+
+  <div class="info">
+
+    <!-- PHONE -->
+    <p>📞 Phone: <a href="tel:+923001234567">+92 300 1234567</a></p>
+
+    <!-- EMAIL -->
+    <p>📧 Email: support@gmail.com</p>
+
+    <!-- SOCIAL -->
+    <a class="btn fb" href="https://facebook.com" target="_blank">Facebook</a>
+    <a class="btn tw" href="https://twitter.com" target="_blank">Twitter / X</a>
+    <a class="btn ig" href="https://instagram.com" target="_blank">Instagram</a>
+    <a class="btn wp" href="https://wa.me/923001234567" target="_blank">WhatsApp Chat</a>
+
+  </div>
+
+  <hr>
+
+  <h3>Send Feedback 💬</h3>
+
+  <form onsubmit="saveFeedback(event)">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <textarea id="msg" placeholder="Your Feedback" required></textarea>
+
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<!-- FEEDBACK LIST -->
+<div class="feedback-box">
+  
+  <div id="list"></div>
+</div>
+
+<script>
+function saveFeedback(e) {
+    e.preventDefault();
+
+    let data = {
+        name: document.getElementById("name").value,
+        msg: document.getElementById("msg").value
+    };
+
+    let all = JSON.parse(localStorage.getItem("feedback")) || [];
+
+    all.push(data);
+
+    localStorage.setItem("feedback", JSON.stringify(all));
+
+    alert("Feedback Sent!");
+
+    loadFeedback();
+    e.target.reset();
+}
+
+function loadFeedback() {
+    let all = JSON.parse(localStorage.getItem("feedback")) || [];
+
+    let box = document.getElementById("list");
+    box.innerHTML = "";
+
+    all.forEach(f => {
+        box.innerHTML += `
+          <div class="item">
+            <b>${f.name}</b><br>
+            ${f.msg}
+          </div>
+        `;
+    });
+}
+
+loadFeedback();
+</script>
+
+</body>
+</html>
